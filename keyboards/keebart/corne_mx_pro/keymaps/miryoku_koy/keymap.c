@@ -3,10 +3,10 @@
 
 enum layer_names {
     BASE,
+    NAV,
     FUN,
     MEDIA,
     MOUSE
-    NAV,
     NUM,
     SYM
 }
@@ -21,8 +21,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //|    *   |    k   |    .   |    o   |    ,   |    y   |    *   |
         //|    *   |    v   |    g   |    c   |    l   |    ß   |    z   |
         //|--------+--------+--------+--------+--------+--------+--------|
-        KC_NO,   KC_K, KC_DOT,   KC_O, KC_COMMA,   KC_Y,   KC_NO,
-        KC_NO,   KC_V,   KC_G,   KC_C,     KC_L,   KC_Z,   KC_NO,
+        XXXXXXX,   KC_K, KC_DOT,   KC_O, KC_COMMA,   KC_Y, XXXXXXX,
+        XXXXXXX,   KC_V,   KC_G,   KC_C,     KC_L,   KC_Z, XXXXXXX,
         //|--------+--------+--------+--------+--------+--------+--------|
         //|    *   |    h   |    a   |    e   |    i   |    u   |    *   |
         //|    *   |    d   |    t   |    r   |    n   |    s   |    f   |
@@ -30,14 +30,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //|    *   |  Super |   Alt  |  Ctrl  |  Shift |    *   |    *   |
         //|    *   |  Shift |  Ctrl  |   Alt  |  Super |    *   |    *   |
         //|--------+--------+--------+--------+--------+--------+--------|
-        KC_NO, KC_H, KC_A, KC_E, KC_I, KC_U, KC_NO,
-        KC_NO, KC_D, KC_T, KC_R, KC_N, KC_S, KC_F,
+        XXXXXXX, LGUI(KC_H), LALT(KC_A), LCTL(KC_E), LSFT(KC_I),       KC_U, XXXXXXX,
+        XXXXXXX,       KC_D, RSFT(KC_T), RCTL(KC_R), RALT(KC_N), RGUI(KC_S),    KC_F,
         //|--------+--------+--------+--------+--------+--------|
         //|    *   |    x   |    q   |    ä   |    ü   |    ö   |
         //|    b   |    p   |    w   |    m   |    j   |    *   |
         //|--------+--------+--------+--------+--------+--------|
-        KC_NO, KC_X, KC_Q, DE_ADIA, DE_UDIA, DE_ODIA,
-         KC_B, KC_P, KC_W,    KC_M,    KC_J,   KC_NO,
+        XXXXXXX, KC_X, KC_Q, DE_ADIA, DE_UDIA, DE_ODIA,
+           KC_B, KC_P, KC_W,    KC_M,    KC_J, XXXXXXX,
         //|--------+--------+--------|
         //|   Esc  |   Spc  |   Tab  |
         //|  Enter | BckSpc |   Del  |
@@ -45,20 +45,87 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //|  Media |   Nav  |  Mouse |
         //|   Sym  |   Num  |   Fun  |
         //|--------+--------+--------|
-        LT(MEDIA, KC_ESC), LT(NAV, KC_SPC), KC_TAB(MOUSE),
-        KC_ENT(SYM), TL_BSPC(NUM), KC_DELETE(FUN)
+        LT(MEDIA, KC_ESC), LT(NAV, KC_SPC), LT(MOUSE, KC_TAB),
+        LT(SYM, KC_ENT), LT(NUM, KC_BSPC), LT(FUN, KC_DEL)
+        ),
+
+    [NAV] = LAYOUT_split_3x6_3_ex2(
+        //|--------------------------------------------------------------.
+        //| qk_boot|    *   |    *   |    *   |    *   |    *   |    *   |
+        //|    *   |  Redo  |  Paste |  Copy  |  Cut   |  Undo  |    *   |
+        //|--------------------------------------------------------------.
+        QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        XXXXXXX, KC_AGIN, KC_PSTE, KC_COPY,  KC_CUT, KC_UNDO, XXXXXXX,
+        //|--------+--------+--------+--------+--------+--------+--------|
+        //|    *   |  Super |   Alt  |  Ctrl  | Shift |    *   |    *   |
+        //|    *   |  Caps  |   <-   |    V   |   A   |   ->   |    *   |
+        //|--------+--------+--------+--------+--------+--------+--------|
+        XXXXXXX, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX,
+        XXXXXXX, KC_CAPS, KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, XXXXXXX,
+        //|--------+--------+--------+--------+--------+--------|
+        //|    *   |    *   |    *   |    *   |    *   |    *   |
+        //| Insert |  Home  |  PgDwn |  PgUp  |   End  |    *   |
+        //|--------+--------+--------+--------+--------+--------|
+        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+         KC_INS, KC_HOME, KC_PGDN, KC_PGUP,  KC_END, XXXXXXX,
+        //|--------+--------+--------|
+        //|    *   |   *    |    *   |
+        //|  Enter | BckSpc |   Del  |
+        //,--------+--------+--------|
+        XXXXXXX, XXXXXXX, XXXXXXX,
+        KC_ENT, KC_BSP, KC_DEL
+        //`--------------------------'  `--------------------------'
+        ),
+
+    [MOUSE] = LAYOUT_split_3x6_3_ex2(
+        //|--------------------------------------------------------------.
+        //|    *   |    *   |    *   |    *   |    *   |    *   |    *   |
+        //|    *   |  Redo  |  Paste |  Copy  |  Cut   |  Undo  |    *   |
+        //|--------------------------------------------------------------.
+        QK_BOOT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        XXXXXXX, KC_AGIN, KC_PSTE, KC_COPY,  KC_CUT, KC_UNDO, XXXXXXX,
+        //|--------+--------+--------+--------+--------+--------+--------|
+        //|    *   |  Super |   Alt  |  Ctrl  | Shift |    *   |    *   |
+        //|    *   |    *   |   <-   |    V   |   A   |   ->   |    *   |
+        //|--------+--------+--------+--------+--------+--------+--------|
+        RGB_TOG, RGB_HUI, RGB_SAI, RGB_VAI, XXXXXXX, XXXXXXX, XXXXXXX,
+        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        //|--------+--------+--------+--------+--------+--------|
+        //|    *   |    *   |    *   |    *   |    *   |    *   |
+        //|    *   |  <<-   |    V   |   A   |   ->>   |    *   |
+        //|--------+--------+--------+--------+--------+--------|
+        RGB_MOD, RGB_HUD, RGB_SAD, RGB_VAD, XXXXXXX, XXXXXXX,
+        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        //|--------+--------+--------|
+        //|    *   |   *    |    *   |
+        //|  Enter | BckSpc |   Del  |
+        //,--------+--------+--------|
+        KC_LGUI, _______, KC_SPC,
+        KC_ENT, _______, KC_RGUI
+        //`--------------------------'  `--------------------------'
         ),
 
     [FUN] = LAYOUT_split_3x6_3_ex2(
         //,--------------------------------------------------------------.
         //,--------------------------------------------------------------.
+        //|--------+--------+--------+--------+--------+--------+--------|
+        //|    *   |   F12  |   F7   |   F8   |   F9   | PrtScn |    *   |
+        //|    *   |  TRNS  |  TRNS  |  TRNS  |  TRNS  |  TRNS  |    *   |
+        //|--------+--------+--------+--------+--------+--------+--------|
+        //|    *   |    *   |    *   |    *   |    *   | SysRq  |    *   |
+        //|    *   |  TRNS  |  TRNS  |  TRNS  |  TRNS  |  TRNS  |    *   |
+        //|--------+--------+--------+--------+--------+--------+--------|
         KC_TAB, KC_1, KC_2, KC_3, KC_4, KC_5, KC_LCTL, KC_RCTL, KC_6, KC_7,
         KC_8, KC_9, KC_0, KC_BSPC,
         //|--------+--------+--------+--------+--------+--------+--------|
+        //|    *   |   F11  |   F4   |   F5   |   F6   |  SCRL  |    *   |
+        //|    *   |  TRNS  |  TRNS  |  TRNS  |  TRNS  |  TRNS  |    *   |
         //|--------+--------+--------+--------+--------+--------+--------|
         KC_LCTL, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_LALT, KC_RALT,
         KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, XXXXXXX, XXXXXXX,
         //|--------+--------+--------+--------+--------+--------+--------'
+        //|    *   |   F10  |   F1   |   F2   |   F3   |  PAUS  |    *   |
+        //|    *   |  TRNS  |  TRNS  |  TRNS  |  TRNS  |  TRNS  |    *   |
         //`--------+--------+--------+--------+--------+--------+--------|
         KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
